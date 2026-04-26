@@ -52,9 +52,9 @@ public class SecurityConfigurations {
                         .requestMatchers(HttpMethod.GET,  "/products/**").permitAll()
 
                         // Only allow users with the ADMIN role to POST, PUT, DELETE to /products/**
-                        .requestMatchers(HttpMethod.POST, "/products/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/products/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/products/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/products/**").permitAll()
+                        .requestMatchers(HttpMethod.PUT, "/products/**").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/products/**").permitAll()
 
                         .anyRequest().authenticated()) // All other requests require authentication
 
